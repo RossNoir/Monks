@@ -21,6 +21,14 @@ env/
 skits/
 archive/
 
+# voicebox1
+voicebox1/projects/*
+!voicebox1/projects/.gitkeep
+voicebox1/backend/transcript_cache.json
+voicebox1/node_modules/
+voicebox1/out/
+voicebox1/dist/
+
 # Model cache / large files
 *.pt
 *.pth

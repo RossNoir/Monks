@@ -143,11 +143,15 @@ class SkitCreator(QMainWindow):
         self.intro_path = QLineEdit()
         self.ender_path = QLineEdit()
         self.dialogue_delay_widget = QLineEdit("5.0")
+        self.nfe_step_widget = QLineEdit("32")
+        self.cfg_strength_widget = QLineEdit("2.0")
         music_group_box = QGroupBox("Audio Production")
         music_layout = QFormLayout()
         music_layout.addRow("Intro Music Bed (.mp3):", self.create_file_selector(self.intro_path))
         music_layout.addRow("Ender Audio (.mp3):", self.create_file_selector(self.ender_path))
         music_layout.addRow("Dialogue Delay (seconds):", self.dialogue_delay_widget)
+        music_layout.addRow("NFE Steps (32=fast, 64=balanced, 128=best):", self.nfe_step_widget)
+        music_layout.addRow("CFG Strength (2.0–3.5):", self.cfg_strength_widget)
         music_group_box.setLayout(music_layout)
         main_layout.addWidget(music_group_box)
 
@@ -304,6 +308,13 @@ class SkitCreator(QMainWindow):
             self.show_message("Invalid Input", "Dialogue Delay must be a number.")
             return
 
+        try:
+            nfe_step = int(self.nfe_step_widget.text())
+            cfg_strength = float(self.cfg_strength_widget.text())
+        except ValueError:
+            self.show_message("Invalid Input", "NFE Steps must be a whole number and CFG Strength must be a number.")
+            return
+
         intro_file, ender_file = self.intro_path.text(), self.ender_path.text()
         if not all([intro_file, ender_file]):
             self.show_message("Missing Information", "Please select an Intro and Ender file.")
@@ -358,7 +369,7 @@ class SkitCreator(QMainWindow):
             current_batch_num = i + 1
             
             self.progress_bar.setValue(int(((i + 0.25) / total_skits) * 100))
-            audio_events, temp_files_to_clean, generation_successful = self.generate_audio_events(parsed_script, character_data)
+            audio_events, temp_files_to_clean, generation_successful = self.generate_audio_events(parsed_script, character_data, nfe_step, cfg_strength)
             
             if not generation_successful:
                 for f in temp_files_to_clean:
@@ -379,7 +390,7 @@ class SkitCreator(QMainWindow):
         self.generate_button.setEnabled(True)
         self.show_message("Success", f"Batch completed. Saved {len(scripts_to_process)} skit(s) to the '{OUTPUT_FOLDER}' folder.")
 
-    def generate_audio_events(self, parsed_script, character_data):
+    def generate_audio_events(self, parsed_script, character_data, nfe_step=32, cfg_strength=2.0):
         audio_events = []
         temp_files = []
         is_successful = True
@@ -393,7 +404,9 @@ class SkitCreator(QMainWindow):
                     self.f5_model.infer(
                         ref_file=character_data[speaker]["ref_audio"], ref_text=character_data[speaker]["ref_text"],
                         gen_text=text, speed=character_data[speaker]["speed"],
-                        file_wave=temp_line_file, seed=character_data[speaker]["seed"]
+                        file_wave=temp_line_file, seed=character_data[speaker]["seed"],
+                        nfe_step=nfe_step, cfg_strength=cfg_strength,
+                        sway_sampling_coef=0 if nfe_step >= 64 else -1
                     )
                     audio_events.append({'type': 'dialogue', 'segment': AudioSegment.from_wav(temp_line_file)})
                 except Exception as e:
@@ -536,7 +549,9 @@ class SkitCreator(QMainWindow):
             "characters": {},
             "audio_production": {
                 "intro_file": self.intro_path.text(), "ender_file": self.ender_path.text(),
-                "dialogue_delay": self.dialogue_delay_widget.text()
+                "dialogue_delay": self.dialogue_delay_widget.text(),
+                "nfe_step": self.nfe_step_widget.text(),
+                "cfg_strength": self.cfg_strength_widget.text()
             }
         }
         for char, widgets in self.character_widgets.items():
@@ -564,6 +579,8 @@ class SkitCreator(QMainWindow):
                 self.intro_path.setText(prod_data.get("intro_file", ""))
                 self.ender_path.setText(prod_data.get("ender_file", ""))
                 self.dialogue_delay_widget.setText(prod_data.get("dialogue_delay", "5.0"))
+                self.nfe_step_widget.setText(prod_data.get("nfe_step", "32"))
+                self.cfg_strength_widget.setText(prod_data.get("cfg_strength", "2.0"))
             except Exception as e: print(f"Error loading config file: {e}")
 
     def closeEvent(self, event):

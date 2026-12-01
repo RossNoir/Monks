@@ -106,7 +106,7 @@ class F5TTS:
         cross_fade_duration=0.15,
         sway_sampling_coef=-1,
         cfg_strength=2,
-        nfe_step=32,
+        nfe_step=64,
         speed=1.0,
         fix_duration=None,
         remove_silence=False,

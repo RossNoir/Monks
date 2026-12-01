@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "title": "Auto Driving Cars",
+  "createdAt": 1788185721.356224,
+  "updatedAt": 1788185721.356224,
+  "characters": {
+    "JERRY": {
+      "refAudio": "C:\\Users\\dna51\\Desktop\\Seinfeld\\Voices\\jerry.wav",
+      "refText": "",
+      "speed": 0.8,
+      "seed": 1367480622
+    },
+    "GEORGE": {
+      "refAudio": "C:\\Users\\dna51\\Desktop\\Seinfeld\\Voices\\george.wav",
+      "refText": "",
+      "speed": 0.9,
+      "seed": 907921044
+    },
+    "ELAINE": {
+      "refAudio": "C:\\Users\\dna51\\Desktop\\Seinfeld\\Voices\\elaine.wav",
+      "refText": "",
+      "speed": 0.9,
+      "seed": 1011302649
+    },
+    "KRAMER": {
+      "refAudio": "C:\\Users\\dna51\\Desktop\\Seinfeld\\Voices\\kramer.wav",
+      "refText": "",
+      "speed": 0.9,
+      "seed": 1462993541
+    }
+  },
+  "audioSettings": {
+    "introFile": "C:\\Users\\dna51\\Desktop\\Seinfeld\\intro bed.wav",
+    "enderFile": "C:\\Users\\dna51\\Desktop\\Seinfeld\\ender2.wav",
+    "dialogueDelaySec": 4.2,
+    "nfeStep": 64,
+    "cfgStrength": 2.8
+  },
+  "lines": []
+}

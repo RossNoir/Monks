@@ -1,18 +1,18 @@
 {
-    "ai_model": "gpt-oss:20b",
+    "ai_model": "gemma3:12b",
     "batch_count": "1",
     "topic": "",
     "characters": {
         "JERRY": {
-            "speed": "0.9",
+            "speed": "0.8",
             "seed": "1367480622"
         },
         "GEORGE": {
-            "speed": "1.0",
+            "speed": "0.9",
             "seed": "907921044"
         },
         "ELAINE": {
-            "speed": "0.8",
+            "speed": "0.9",
             "seed": "1011302649"
         },
         "KRAMER": {
@@ -23,6 +23,8 @@
     "audio_production": {
         "intro_file": "C:/Users/dna51/Desktop/Seinfeld/intro bed.wav",
         "ender_file": "C:/Users/dna51/Desktop/Seinfeld/ender2.wav",
-        "dialogue_delay": "4.2"
+        "dialogue_delay": "4.2",
+        "nfe_step": "64",
+        "cfg_strength": "2.8"
     }
 }
